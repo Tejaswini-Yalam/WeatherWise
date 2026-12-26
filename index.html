@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WeatherWise | Smart Weather Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<header class="navbar">
+    <div class="logo">
+        <span class="logo-icon">☀</span>
+        <span>Weather<span class="logo-highlight">Wise</span></span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#predict">Prediction</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="live-status">
+        <span class="status-dot"></span>
+        ML Prediction System
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <div class="tag">
+                <span>✦</span> SMART WEATHER INTELLIGENCE
+            </div>
+
+            <h1>
+                Understand the weather.<br>
+                <span>Predict the future.</span>
+            </h1>
+
+            <p>
+                An intelligent weather prediction system powered by
+                Machine Learning. Explore weather patterns and predict
+                weather conditions using environmental data.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#predict" class="primary-btn">
+                    Predict Weather <span>→</span>
+                </a>
+
+                <a href="#dashboard" class="secondary-btn">
+                    Explore Dashboard
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-weather">
+            <div class="weather-circle">
+                <div class="sun"></div>
+                <div class="cloud cloud-one"></div>
+                <div class="cloud cloud-two"></div>
+            </div>
+
+            <p class="weather-caption">Weather Intelligence</p>
+            <h2>Predict. Analyze. Explore.</h2>
+            <p class="weather-subtitle">
+                Smart insights from weather data
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+
+    <section class="section" id="dashboard">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">WEATHER OVERVIEW</span>
+                <h2>Weather Dashboard</h2>
+                <p>Explore the environmental parameters used for prediction.</p>
+            </div>
+
+            <div class="date-display" id="currentDate"></div>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>🌧️</span>
+                    <span class="stat-name">Precipitation</span>
+                </div>
+                <h3 id="precipDisplay">-- <small>mm</small></h3>
+                <p>Rainfall measurement</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>🌡️</span>
+                    <span class="stat-name">Maximum Temperature</span>
+                </div>
+                <h3 id="maxDisplay">-- <small>°C</small></h3>
+                <p>Highest temperature</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>❄️</span>
+                    <span class="stat-name">Minimum Temperature</span>
+                </div>
+                <h3 id="minDisplay">-- <small>°C</small></h3>
+                <p>Lowest temperature</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>💨</span>
+                    <span class="stat-name">Wind Speed</span>
+                </div>
+                <h3 id="windDisplay">-- <small>km/h</small></h3>
+                <p>Wind measurement</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PREDICTION SECTION -->
+
+    <section class="section prediction-section" id="predict">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">MACHINE LEARNING</span>
+                <h2>Weather Prediction</h2>
+                <p>Enter weather parameters to predict the weather condition.</p>
+            </div>
+        </div>
+
+        <div class="prediction-layout">
+
+            <div class="form-card">
+
+                <h3>Enter Weather Details</h3>
+                <p class="form-description">
+                    Provide the following environmental measurements.
+                </p>
+
+                <form id="prediction-form">
+
+                    <div class="input-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="input-row">
+
+                        <div class="input-group">
+                            <label for="precipitation">Precipitation (mm)</label>
+                            <input type="number" id="precipitation"
+                                   placeholder="Example: 0.0"
+                                   min="0" step="any" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="wind">Wind Speed (km/h)</label>
+                            <input type="number" id="wind"
+                                   placeholder="Example: 6.6"
+                                   min="0" step="any" required>
+                        </div>
+
+                    </div>
+
+                    <div class="input-row">
+
+                        <div class="input-group">
+                            <label for="temp_max">Maximum Temperature (°C)</label>
+                            <input type="number" id="temp_max"
+                                   placeholder="Example: 28.9"
+                                   step="any" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="temp_min">Minimum Temperature (°C)</label>
+                            <input type="number" id="temp_min"
+                                   placeholder="Example: 13.1"
+                                   step="any" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="predict-btn" id="predictButton">
+                        <span>✦</span> Predict Weather
+                    </button>
+
+                    <p class="form-note">
+                        Powered by a Machine Learning Decision Tree model.
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <!-- RESULT CARD -->
+
+            <div class="result-card">
+
+                <div class="result-top">
+                    <span class="section-label">PREDICTION RESULT</span>
+                    <span class="result-indicator"></span>
+                </div>
+
+                <div class="result-icon" id="resultIcon">🌤️</div>
+
+                <p class="result-title">Predicted Weather</p>
+
+                <h2 id="weatherResult">Waiting...</h2>
+
+                <p id="resultDescription">
+                    Enter the weather details and click Predict Weather.
+                </p>
+
+                <div class="result-divider"></div>
+
+                <div class="result-footer">
+                    <span>Model</span>
+                    <strong>Decision Tree</strong>
+                </div>
+
+                <div class="result-footer">
+                    <span>Status</span>
+                    <strong id="predictionStatus">Not started</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHART SECTION -->
+
+    <section class="section" id="analytics">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">DATA VISUALIZATION</span>
+                <h2>Weather Analytics</h2>
+                <p>Visual representation of your entered weather parameters.</p>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Weather Parameter Analysis</h3>
+            <p>Temperature, precipitation and wind measurements</p>
+
+            <div class="chart-container">
+                <canvas id="weatherChart"></canvas>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="section about-section" id="about">
+
+        <span class="section-label">ABOUT THE PROJECT</span>
+
+        <h2>Smarter weather predictions<br>
+            through <span>Machine Learning.</span>
+        </h2>
+
+        <p>
+            WeatherWise is a machine learning-based weather prediction
+            application that analyzes environmental parameters such as
+            precipitation, maximum temperature, minimum temperature
+            and wind speed to predict weather conditions.
+        </p>
+
+        <div class="technology-list">
+            <span>Python</span>
+            <span>Machine Learning</span>
+            <span>Flask</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <div class="logo">
+        ☀ Weather<span class="logo-highlight">Wise</span>
+    </div>
+
+    <p>Smart Weather Prediction System | Machine Learning Project</p>
+    <p class="copyright">© 2026 WeatherWise. All rights reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js', v=20) }}"></script>
+
+</body>
+</html>
